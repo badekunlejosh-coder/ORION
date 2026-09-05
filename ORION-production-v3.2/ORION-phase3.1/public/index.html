@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION — Personal AI</title>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="ORION — personal AI assistant with web research, memory, tasks and file analysis">
+</head>
+<body>
+<div id="lock" class="lock-overlay"><div class="lock-card"><div class="orb">✦</div><h2>ORION is private</h2><p>Enter the access code to open your assistant.</p><input id="accessCode" type="password" autocomplete="current-password" placeholder="Access code"><button id="loginBtn" class="primary">Unlock ORION</button><div id="loginError" class="error"></div></div></div>
+<div class="app">
+ <aside class="sidebar">
+  <div class="brand"><div class="logo">✦</div><div><b>ORION</b><small>Personal AI</small></div></div>
+  <button id="newChat" class="primary">＋ New chat</button>
+  <nav>
+   <button class="nav active" data-view="chat">◈ Chat</button>
+   <button class="nav" data-view="search">⌕ Web Research</button>
+   <button class="nav" data-view="tasks">✓ Tasks</button>
+   <button class="nav" data-view="memory">✦ Memory</button>
+   <button class="nav" data-view="files">▣ Files</button>
+  </nav>
+  <div class="side-bottom"><div class="status"><i></i> ORION online</div><span>Phase 3.1</span></div>
+ </aside>
+ <main>
+  <header><button id="mobileMenu" class="icon">☰</button><div><h1 id="title">Chat</h1><p id="subtitle">Your personal AI workspace</p></div><div class="header-actions"><label>Web <input id="webToggle" type="checkbox"></label><label>Agent <input id="agentToggle" type="checkbox"></label></div></header>
+
+  <section id="chatView" class="view active">
+   <div id="messages" class="messages"><div class="welcome"><div class="orb">✦</div><h2>What can I do for you?</h2><p>Ask ORION anything. Search the web without leaving the app, manage tasks, remember details, or analyze files.</p><div class="chips"><button>Search the web for the latest AI news</button><button>Create a task to review my project tomorrow</button><button>What can you help me with?</button></div></div></div>
+   <div class="composer"><textarea id="input" rows="1" placeholder="Message ORION…"></textarea><div class="compose-row"><label class="attach">📎 <input id="fileInput" type="file" accept=".pdf,.txt,.md,.json,.csv"></label><span id="fileName"></span><div class="grow"></div><button id="mic" class="icon">🎙️</button><button id="send" class="send">➤</button></div></div>
+  </section>
+
+  <section id="searchView" class="view"><div class="panel search-panel"><div class="search-box"><input id="searchInput" placeholder="Search the web from inside ORION…"><button id="searchBtn">Search</button></div><div id="searchResults"></div></div></section>
+  <section id="tasksView" class="view"><div class="panel"><div class="panel-head"><div><h2>Tasks</h2><p>Local tasks and reminders</p></div><button id="addTask" class="primary">＋ Add task</button></div><div id="taskList"></div></div></section>
+  <section id="memoryView" class="view"><div class="panel"><div class="panel-head"><div><h2>Memory</h2><p>Things ORION can remember for you</p></div><button id="addMemory" class="primary">＋ Save memory</button></div><div id="memoryList"></div></div></section>
+  <section id="filesView" class="view"><div class="panel"><h2>File analysis</h2><p>Upload PDF, TXT, MD, JSON or CSV files and ask ORION about them.</p><label class="drop"><input id="filePageInput" type="file" accept=".pdf,.txt,.md,.json,.csv">Choose a file</label><div id="filePageResult"></div></div></section>
+ </main>
+</div>
+<script src="app.js"></script>
+</body></html>

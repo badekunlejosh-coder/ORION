@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: orion-ai
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ORION_ACCESS_CODE
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.6-luna
