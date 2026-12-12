@@ -1,0 +1,44 @@
+/* ORION JARVIS holographic theme — additive overrides */
+:root{color-scheme:dark;--orion-cyan:#55dcff;--orion-blue:#4b9dff;--orion-line:rgba(83,190,255,.24);--orion-glass:rgba(8,25,48,.72)}
+html,body{min-height:100%;background:#030914}
+body{position:relative;isolation:isolate;overflow-x:hidden;background:radial-gradient(ellipse at 52% -18%,rgba(15,105,190,.32),transparent 48%),radial-gradient(ellipse at 90% 72%,rgba(0,174,255,.12),transparent 36%),linear-gradient(145deg,#030813 0%,#06152b 48%,#030a18 100%);color:#e5f7ff}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.36;background-image:linear-gradient(rgba(66,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(66,170,255,.08) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,black,transparent 92%);animation:orion-grid-drift 32s linear infinite}
+body:after{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 30%,rgba(24,154,255,.12),transparent 22%),radial-gradient(circle at 76% 64%,rgba(0,224,255,.1),transparent 25%),radial-gradient(circle at 54% 88%,rgba(31,102,255,.12),transparent 20%);filter:blur(22px);animation:orion-aurora 18s ease-in-out infinite alternate}
+.app{position:relative;background:transparent}
+.sidebar{position:relative;background:linear-gradient(180deg,rgba(5,17,35,.94),rgba(4,12,26,.88));border-right:1px solid var(--orion-line);box-shadow:12px 0 48px rgba(0,0,0,.18);backdrop-filter:blur(18px)}
+.brand .logo,.orb{position:relative;overflow:hidden;background:radial-gradient(circle at 35% 25%,#b9f5ff 0%,#4cbaff 18%,#07508f 54%,#071a39 100%);color:#e9fcff;border:1px solid rgba(113,225,255,.65);box-shadow:0 0 18px rgba(41,177,255,.55),inset 0 0 18px rgba(160,239,255,.22)}
+.brand .logo{border-radius:12px}
+.orb{border-radius:50%;animation:orion-core-pulse 4s ease-in-out infinite}
+.orb:before,.brand .logo:before{content:"";position:absolute;inset:12%;border:1px solid rgba(207,249,255,.75);border-radius:50%;box-shadow:0 0 15px rgba(88,216,255,.6);animation:orion-core-spin 12s linear infinite}
+.orb:after{content:"";position:absolute;width:160%;height:28%;left:-30%;top:36%;background:linear-gradient(90deg,transparent,rgba(211,250,255,.5),transparent);transform:rotate(-35deg);animation:orion-core-scan 4.8s ease-in-out infinite}
+.brand b{color:#d9f7ff;text-shadow:0 0 12px rgba(67,192,255,.38)}
+.brand small,.muted,.welcome p,.panel p{color:#8daec8}
+header{background:rgba(4,15,31,.72);border-bottom:1px solid var(--orion-line);backdrop-filter:blur(18px)}
+header h1{color:#e5f8ff;text-shadow:0 0 16px rgba(59,172,255,.2)}
+header p{color:#83a8c6}
+.nav,.icon{color:#8eabc6;transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.nav:hover,.nav.active{color:#dffaff;background:linear-gradient(90deg,rgba(20,116,174,.25),rgba(17,52,91,.2));box-shadow:inset 2px 0 #56dfff,0 0 18px rgba(27,149,222,.08)}
+.primary,.send,.search-box button{border:1px solid rgba(93,216,255,.6);background:linear-gradient(135deg,#0b6599,#123d79 72%,#172c60);color:#e8fbff;box-shadow:0 0 16px rgba(27,166,237,.2),inset 0 1px rgba(255,255,255,.16);transition:filter .2s ease,box-shadow .2s ease,transform .2s ease}
+.primary:hover,.send:hover,.search-box button:hover{filter:brightness(1.2);box-shadow:0 0 24px rgba(45,190,255,.38);transform:translateY(-1px)}
+.messages{background:radial-gradient(ellipse at 50% 20%,rgba(11,93,157,.09),transparent 56%)}
+.welcome h2{color:#e2f8ff;text-shadow:0 0 24px rgba(57,173,255,.26)}
+.welcome .orb{width:78px;height:78px;font-size:34px;box-shadow:0 0 34px rgba(36,170,255,.4),inset 0 0 22px rgba(169,244,255,.25)}
+.chips button{border-color:rgba(80,174,232,.25);background:rgba(8,31,56,.64);color:#a9d8f2;backdrop-filter:blur(12px)}
+.chips button:hover{border-color:rgba(88,221,255,.72);color:#e8fcff;box-shadow:0 0 16px rgba(35,175,240,.18)}
+.composer{background:rgba(3,13,28,.78);border-top:1px solid var(--orion-line);backdrop-filter:blur(20px)}
+.composer textarea,.search-box input,.lock-card input{background:rgba(4,20,40,.78);border:1px solid rgba(74,177,231,.34);color:#e8f9ff;box-shadow:inset 0 0 18px rgba(15,83,139,.1)}
+.composer textarea:focus,.search-box input:focus,.lock-card input:focus{border-color:rgba(83,220,255,.8);box-shadow:0 0 0 3px rgba(41,171,226,.12),0 0 22px rgba(26,158,232,.12);outline:none}
+.bubble{background:linear-gradient(145deg,rgba(10,35,61,.86),rgba(6,20,40,.86));border:1px solid rgba(79,174,230,.2);box-shadow:0 8px 28px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(14px)}
+.msg.user .bubble{background:linear-gradient(135deg,rgba(9,73,115,.8),rgba(13,42,87,.82));border-color:rgba(74,201,255,.3)}
+.panel,.lock-card{background:linear-gradient(145deg,rgba(7,25,47,.84),rgba(5,15,32,.88));border:1px solid rgba(75,183,240,.28);box-shadow:0 18px 60px rgba(0,0,0,.24),inset 0 1px rgba(190,240,255,.06),0 0 28px rgba(20,123,190,.07);backdrop-filter:blur(18px)}
+.panel h2,.lock-card h2{color:#e4f9ff}
+.item,.result{border-color:rgba(82,172,225,.18)}
+.drop{border-color:rgba(76,190,245,.45);background:rgba(7,32,57,.28);color:#b8eaff}
+.drop:hover{border-color:var(--orion-cyan);box-shadow:0 0 22px rgba(39,173,230,.12)}
+.status i{background:#5fffd0;box-shadow:0 0 10px #5fffd0}
+@keyframes orion-grid-drift{to{background-position:46px 46px}}
+@keyframes orion-aurora{from{transform:translate3d(-2%,0,0) rotate(-3deg)}to{transform:translate3d(2%,1%,0) rotate(3deg)}}
+@keyframes orion-core-pulse{0%,100%{filter:brightness(.94);box-shadow:0 0 18px rgba(41,177,255,.45),inset 0 0 18px rgba(160,239,255,.2)}50%{filter:brightness(1.22);box-shadow:0 0 34px rgba(41,200,255,.72),inset 0 0 25px rgba(190,248,255,.35)}}
+@keyframes orion-core-spin{to{transform:rotate(360deg)}}
+@keyframes orion-core-scan{0%,100%{transform:translateX(-35%) rotate(-35deg);opacity:0}35%,65%{opacity:.8}80%{transform:translateX(35%) rotate(-35deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
