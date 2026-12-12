@@ -9,7 +9,7 @@
 <meta name="description" content="ORION — personal AI assistant with web research, memory, tasks and file analysis">
 </head>
 <body>
-<div id="lock" class="lock-overlay"><div class="lock-card"><div class="orb">✦</div><h2>ORION is private</h2><p>Enter the access code to open your assistant.</p><input id="accessCode" type="password" autocomplete="current-password" placeholder="Access code"><button id="loginBtn" class="primary">Unlock ORION</button><div id="loginError" class="error"></div></div></div>
+<div id="lock" class="lock-overlay show"><div class="lock-card"><div class="orb">✦</div><h2>Welcome to ORION</h2><p id="authPrompt">Sign in to your personal AI workspace.</p><form id="authForm"><input id="authEmail" type="email" autocomplete="email" placeholder="Email address" required><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password (10+ characters)" required><button id="loginBtn" class="primary" type="submit">Sign in</button></form><button id="authSwitch" class="auth-switch" type="button">New to ORION? Create an account</button><div id="loginError" class="error"></div></div></div>
 <div class="app">
  <aside class="sidebar">
   <div class="brand"><div class="logo">✦</div><div><b>ORION</b><small>Personal AI</small></div></div>
@@ -24,7 +24,7 @@
   <div class="side-bottom"><div class="status"><i></i> ORION online</div><span>Phase 3.1</span></div>
  </aside>
  <main>
-  <header><button id="mobileMenu" class="icon">☰</button><div><h1 id="title">Chat</h1><p id="subtitle">Your personal AI workspace</p></div><div class="header-actions"><label>Web <input id="webToggle" type="checkbox"></label><label>Agent <input id="agentToggle" type="checkbox"></label></div></header>
+  <header><button id="mobileMenu" class="icon">☰</button><div><h1 id="title">Chat</h1><p id="subtitle">Your personal AI workspace</p></div><div class="header-actions"><label>Web <input id="webToggle" type="checkbox"></label><label>Agent <input id="agentToggle" type="checkbox"></label><button id="logoutBtn" class="auth-logout" type="button">Sign out</button></div></header>
   <section id="chatView" class="view active">
    <div id="messages" class="messages"><div class="welcome jarvis-home">
     <div class="home-kicker"><i></i> PERSONAL AI SYSTEM <span>•</span> ALL SYSTEMS NOMINAL</div>
