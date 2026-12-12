@@ -42,13 +42,13 @@ app.use("/api", (req, res, next) => {
 app.get("/api/account", (req, res) => res.json({ email: req.user.email }));
 
 app.get("/api/memory", async (req, res) => {
-  const q = await pool.query("SELECT id,text,created_at AS \"createdAt\" FROM orion_memories WHERE user_id=$1 ORDER BY id DESC LIMIT 100", [req.user.id]);
+  const q = await pool.query("SELECT id,text,created_at FROM orion_memories WHERE user_id=$1 ORDER BY id DESC LIMIT 100", [req.user.id]);
   res.json(q.rows.reverse());
 });
 app.post("/api/memory", async (req, res) => {
   const text = String(req.body?.text || "").trim();
   if (!text) return res.status(400).json({ error: "Memory text required" });
-  const q = await pool.query("INSERT INTO orion_memories(user_id,text) VALUES($1,$2) RETURNING id,text,created_at AS \"createdAt\"", [req.user.id, text]);
+  const q = await pool.query("INSERT INTO orion_memories(user_id,text) VALUES($1,$2) RETURNING id,text,created_at", [req.user.id, text]);
   res.json({ ok: true, memory: q.rows[0] });
 });
 app.delete("/api/memory/:id", async (req, res) => {
@@ -57,17 +57,17 @@ app.delete("/api/memory/:id", async (req, res) => {
 });
 
 app.get("/api/tasks", async (req, res) => {
-  const q = await pool.query("SELECT id,text,due,done,created_at AS \"createdAt\" FROM orion_tasks WHERE user_id=$1 ORDER BY id", [req.user.id]);
+  const q = await pool.query("SELECT id,text,due,done,created_at FROM orion_tasks WHERE user_id=$1 ORDER BY id", [req.user.id]);
   res.json(q.rows);
 });
 app.post("/api/tasks", async (req, res) => {
   const text = String(req.body?.text || "").trim(), due = String(req.body?.due || "").trim();
   if (!text) return res.status(400).json({ error: "Task text required" });
-  const q = await pool.query("INSERT INTO orion_tasks(user_id,text,due) VALUES($1,$2,$3) RETURNING id,text,due,done,created_at AS \"createdAt\"", [req.user.id, text, due]);
+  const q = await pool.query("INSERT INTO orion_tasks(user_id,text,due) VALUES($1,$2,$3) RETURNING id,text,due,done,created_at", [req.user.id, text, due]);
   res.json({ ok: true, task: q.rows[0] });
 });
 app.patch("/api/tasks/:id", async (req, res) => {
-  const q = await pool.query("UPDATE orion_tasks SET done=COALESCE($1,done),text=COALESCE($2,text) WHERE id=$3 AND user_id=$4 RETURNING id,text,due,done,created_at AS \"createdAt\"",
+  const q = await pool.query("UPDATE orion_tasks SET done=COALESCE($1,done),text=COALESCE($2,text) WHERE id=$3 AND user_id=$4 RETURNING id,text,due,done,created_at",
     [typeof req.body?.done === "boolean" ? req.body.done : null, typeof req.body?.text === "string" ? req.body.text : null, req.params.id, req.user.id]);
   if (!q.rowCount) return res.status(404).json({ error: "Task not found" });
   res.json({ ok: true, task: q.rows[0] });
