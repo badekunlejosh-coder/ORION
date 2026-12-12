@@ -11,7 +11,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const model = process.env.OPENAI_MODEL || "gpt-5.6-luna";
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || "not-configured" });
+const geminiModel = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const geminiClient = new OpenAI({ apiKey: process.env.GEMINI_API_KEY || "not-configured", baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/" });
 const isProduction = process.env.NODE_ENV === "production";
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 8 * 1024 * 1024 } });
 
@@ -113,6 +115,9 @@ function tools() {
     { type: "function", name: "complete_task", description: "Complete a local task by numeric id.", parameters: { type: "object", properties: { id: { type: "integer" } }, required: ["id"] } }
   ];
 }
+function chatCompletionTools() {
+  return tools().map(({ name, description, parameters }) => ({ type: "function", function: { name, description, parameters } }));
+}
 async function runTool(name, args, userId) {
   if (name === "create_task") {
     const text = String(args?.text || "").trim();
@@ -133,7 +138,7 @@ async function runTool(name, args, userId) {
 
 app.post("/api/chat", async (req, res) => {
   try {
-    if (!process.env.OPENAI_API_KEY) return res.status(500).json({ error: "OPENAI_API_KEY is missing." });
+    if (!process.env.GEMINI_API_KEY && !process.env.OPENAI_API_KEY) return res.status(503).json({ error: "Add GEMINI_API_KEY in Render to enable ORION AI, or configure OPENAI_API_KEY." });
     const messages = Array.isArray(req.body?.messages) ? req.body.messages : [];
     const useWeb = Boolean(req.body?.useWeb), useAgent = Boolean(req.body?.useAgent);
     const [memoryResult, taskResult] = await Promise.all([pool.query("SELECT text FROM orion_memories WHERE user_id=$1 ORDER BY id DESC LIMIT 100", [req.user.id]), pool.query("SELECT id,text,due FROM orion_tasks WHERE user_id=$1 AND done=FALSE ORDER BY id DESC LIMIT 20", [req.user.id])]);
@@ -141,6 +146,27 @@ app.post("/api/chat", async (req, res) => {
     const fileContext = String(req.body?.fileContext || "").slice(0, 180000);
     const instructions = `You are ORION, the user's personal AI assistant. Be direct and helpful. You may research the web, analyze files, remember details, and manage local tasks. Never claim an external action happened unless a connected tool performed it. When the user asks to search, use web search and answer from the results. SAVED MEMORY:\n${memory.length ? memory.map(m => "- " + m.text).join("\n") : "None."}\nACTIVE TASKS:\n${tasks.length ? tasks.map(t => `- ${t.id}: ${t.text}${t.due ? ` (due ${t.due})` : ""}`).join("\n") : "None."}\n${fileContext ? `CURRENT FILE ${req.body?.fileName || ""}:\n${fileContext}` : ""}`;
     const input = messages.slice(-24).map(m => ({ role: m.role === "assistant" ? "assistant" : "user", content: String(m.content || "").slice(0, 16000) }));
+    if (process.env.GEMINI_API_KEY) {
+      const chatMessages = [{ role: "system", content: instructions }, ...input];
+      const request = { model: geminiModel, messages: chatMessages, ...(useAgent ? { tools: chatCompletionTools(), tool_choice: "auto" } : {}) };
+      let completion = await geminiClient.chat.completions.create(request);
+      let assistantMessage = completion.choices?.[0]?.message;
+      if (useAgent && assistantMessage?.tool_calls?.length) {
+        chatMessages.push(assistantMessage);
+        for (const call of assistantMessage.tool_calls) {
+          let args = {};
+          try { args = JSON.parse(call.function?.arguments || "{}"); } catch {}
+          const result = await runTool(call.function?.name, args, req.user.id);
+          chatMessages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(result) });
+        }
+        completion = await geminiClient.chat.completions.create({ ...request, messages: chatMessages });
+        assistantMessage = completion.choices?.[0]?.message;
+      }
+      if (useWeb) {
+        return res.json({ text: (assistantMessage?.content || "I couldn't produce a response.") + "\\n\\nNote: live web research is not yet connected to the free Gemini mode." });
+      }
+      return res.json({ text: assistantMessage?.content || "I couldn't produce a response." });
+    }
     const activeTools = [...(useWeb ? [{ type: "web_search" }] : []), ...(useAgent ? tools() : [])];
     let r = await client.responses.create({ model, instructions, input, ...(activeTools.length ? { tools: activeTools } : {}) });
     if (useAgent) {
